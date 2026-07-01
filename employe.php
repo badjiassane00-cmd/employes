@@ -39,3 +39,33 @@ function initialisationEmployes(): array
 }
 
 $employes = initialisationEmployes();
+
+
+
+
+function recupererDepartements(array $employes): array
+{
+    $departements = [];
+    $nbEmployes = count($employes);
+
+    for ($i = 0; $i < $nbEmployes; $i++) {
+        $departement = $employes[$i]["departement"];
+        $dejaPresent = false;
+        $nbDepartements = count($departements);
+
+        for ($j = 0; $j < $nbDepartements; $j++) {
+            if ($departements[$j]["code"] === $departement["code"]) {
+                $dejaPresent = true;
+                break;
+            }
+        }
+
+        if (!$dejaPresent) {
+            $departements[] = $departement;
+        }
+    }
+
+    return $departements;
+}
+
+$departements = recupererDepartements($employes);
